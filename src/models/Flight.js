@@ -13,7 +13,8 @@ const Flight = sequelize.define('Flight', {
   },
   flightNumber: {
     type: DataTypes.STRING,
-    allowNull: false
+    allowNull: false,
+    unique: true
   },
   source: {
     type: DataTypes.STRING,
@@ -41,11 +42,15 @@ const Flight = sequelize.define('Flight', {
   },
   availableSeats: {
     type: DataTypes.INTEGER,
-    defaultValue: 150
+    defaultValue: 150,
+    allowNull: false
   }
 }, {
   tableName: 'flights',
   timestamps: true,
+  indexes: [
+    { unique: true, fields: ['flightNumber'] }
+  ]
 });
 
 module.exports = Flight;

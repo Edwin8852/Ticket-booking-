@@ -9,7 +9,11 @@ const Booking = sequelize.define('Booking', {
   },
   userId: {
     type: DataTypes.UUID,
-    allowNull: false
+    allowNull: false,
+    references: {
+      model: 'users',
+      key: 'id'
+    }
   },
   transportType: {
     type: DataTypes.ENUM('Train', 'Bus', 'Flight'),
@@ -29,12 +33,20 @@ const Booking = sequelize.define('Booking', {
     allowNull: false,
     comment: 'Array of passenger objects'
   },
+  seatNumbers: {
+    type: DataTypes.ARRAY(DataTypes.STRING),
+    defaultValue: []
+  },
+  coachNumbers: {
+    type: DataTypes.ARRAY(DataTypes.STRING),
+    defaultValue: []
+  },
   totalAmount: {
     type: DataTypes.DECIMAL(10, 2),
     allowNull: false
   },
   paymentStatus: {
-    type: DataTypes.ENUM('Pending', 'Confirmed', 'Failed'),
+    type: DataTypes.ENUM('Pending', 'Confirmed', 'Paid', 'Failed', 'Refunded'),
     defaultValue: 'Pending'
   },
   bookingStatus: {
@@ -49,10 +61,22 @@ const Booking = sequelize.define('Booking', {
   reservedAt: {
     type: DataTypes.DATE,
     defaultValue: DataTypes.NOW
+  },
+  cancelledAt: {
+    type: DataTypes.DATE,
+    allowNull: true
+  },
+  cancellationNumber: {
+    type: DataTypes.STRING,
+    allowNull: true,
+    unique: true
   }
 }, {
   tableName: 'bookings',
   timestamps: true,
+  indexes: [
+    { unique: true, fields: ['pnr'] }
+  ]
 });
 
 module.exports = Booking;

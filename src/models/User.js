@@ -21,7 +21,8 @@ const User = sequelize.define('User', {
   },
   mobile: {
     type: DataTypes.STRING,
-    allowNull: false
+    allowNull: false,
+    unique: true
   },
   password: {
     type: DataTypes.STRING,
@@ -38,6 +39,10 @@ const User = sequelize.define('User', {
 }, {
   tableName: 'users',
   timestamps: true, // adds createdAt and updatedAt
+  indexes: [
+    { unique: true, fields: ['email'] },
+    { unique: true, fields: ['mobile'] }
+  ]
 });
 
 module.exports = User;

@@ -41,7 +41,8 @@ const Bus = sequelize.define('Bus', {
   },
   availableSeats: {
     type: DataTypes.INTEGER,
-    defaultValue: 40
+    defaultValue: 40,
+    allowNull: false
   }
 }, {
   tableName: 'buses',

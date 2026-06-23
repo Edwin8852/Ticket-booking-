@@ -9,7 +9,8 @@ const Train = sequelize.define('Train', {
   },
   trainNumber: {
     type: DataTypes.STRING,
-    allowNull: false
+    allowNull: false,
+    unique: true
   },
   trainName: {
     type: DataTypes.STRING,
@@ -45,11 +46,15 @@ const Train = sequelize.define('Train', {
   },
   availableSeats: {
     type: DataTypes.INTEGER,
-    defaultValue: 100
+    defaultValue: 100,
+    allowNull: false
   }
 }, {
   tableName: 'trains',
   timestamps: true,
+  indexes: [
+    { unique: true, fields: ['trainNumber'] }
+  ]
 });
 
 module.exports = Train;

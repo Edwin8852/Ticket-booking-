@@ -52,6 +52,39 @@ class UserService {
 
     return true;
   }
+  async getMyTrips(userId) {
+    const { Booking } = require('../../models');
+    
+    const bookings = await Booking.findAll({
+      where: { userId }
+    });
+
+    const now = new Date();
+    
+    let upcomingTrips = 0;
+    let completedTrips = 0;
+    let cancelledTrips = 0;
+
+    bookings.forEach(booking => {
+      if (booking.bookingStatus === 'Cancelled') {
+        cancelledTrips++;
+      } else {
+        const departureTime = new Date(booking.transportDetails.departureTime);
+        if (departureTime > now) {
+          upcomingTrips++;
+        } else {
+          completedTrips++;
+        }
+      }
+    });
+
+    return {
+      totalTrips: bookings.length,
+      upcomingTrips,
+      completedTrips,
+      cancelledTrips
+    };
+  }
 }
 
 module.exports = new UserService();

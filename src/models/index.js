@@ -11,7 +11,7 @@ const Ticket = require('./Ticket');
 User.hasMany(Booking, { foreignKey: 'userId', as: 'bookings' });
 Booking.belongsTo(User, { foreignKey: 'userId', as: 'user' });
 
-Booking.hasMany(Payment, { foreignKey: 'bookingId', as: 'payments' });
+Booking.hasOne(Payment, { foreignKey: 'bookingId', as: 'payment' });
 Payment.belongsTo(Booking, { foreignKey: 'bookingId', as: 'booking' });
 
 Booking.hasOne(Ticket, { foreignKey: 'bookingId', as: 'ticket' });

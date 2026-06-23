@@ -9,7 +9,11 @@ const Ticket = sequelize.define('Ticket', {
   },
   bookingId: {
     type: DataTypes.UUID,
-    allowNull: false
+    allowNull: false,
+    references: {
+      model: 'bookings',
+      key: 'id'
+    }
   },
   ticketNumber: {
     type: DataTypes.STRING,
@@ -27,6 +31,9 @@ const Ticket = sequelize.define('Ticket', {
 }, {
   tableName: 'tickets',
   timestamps: true,
+  indexes: [
+    { unique: true, fields: ['ticketNumber'] }
+  ]
 });
 
 module.exports = Ticket;

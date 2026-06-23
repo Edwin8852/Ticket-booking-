@@ -14,14 +14,10 @@ class PaymentController {
       
       res.status(200).json({
         status: 'success',
-        message: 'Payment simulated successfully. Ticket generated and email sent.',
-        data: {
-          bookingId: booking.id,
-          pnr: booking.pnr,
-          paymentId: payment.id,
-          transactionId: payment.transactionId,
-          ticketUrl: ticket.pdfUrl
-        }
+        bookingStatus: booking.bookingStatus,
+        pnr: booking.pnr,
+        ticketNumber: ticket.ticketNumber,
+        pdfUrl: ticket.pdfUrl
       });
     } catch (error) {
       res.status(400).json({ status: 'error', message: error.message });

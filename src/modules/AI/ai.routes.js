@@ -9,5 +9,7 @@ router.use(authMiddleware);
 
 router.post('/chat', aiController.processChat);
 router.post('/recommend', aiController.recommend);
+router.post('/planner', aiController.planner);
+router.post('/compare', aiController.compare);
 
 module.exports = router;

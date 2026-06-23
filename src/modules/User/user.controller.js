@@ -44,6 +44,15 @@ class UserController {
       res.status(400).json({ status: 'error', message: error.message });
     }
   }
+  async getMyTrips(req, res) {
+    try {
+      const userId = req.user.id;
+      const trips = await userService.getMyTrips(userId);
+      res.status(200).json(trips);
+    } catch (error) {
+      res.status(500).json({ status: 'error', message: error.message });
+    }
+  }
 }
 
 module.exports = new UserController();

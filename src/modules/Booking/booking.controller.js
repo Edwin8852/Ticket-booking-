@@ -9,11 +9,9 @@ class BookingController {
       
       res.status(201).json({
         status: 'success',
-        message: 'Booking Reserved Successfully',
+        message: 'Booking Created Successfully',
         bookingId: booking.id,
-        transportType: req.body.transportType,
-        pnr: booking.pnr,
-        remainingSeats
+        bookingStatus: booking.bookingStatus
       });
     } catch (error) {
       res.status(400).json({ status: 'error', message: error.message });
@@ -23,7 +21,8 @@ class BookingController {
   async getHistory(req, res) {
     try {
       const userId = req.user.id;
-      const bookings = await bookingService.getBookingHistory(userId);
+      const filters = req.query;
+      const bookings = await bookingService.getBookingHistory(userId, filters);
       res.status(200).json({ status: 'success', data: bookings });
     } catch (error) {
       res.status(500).json({ status: 'error', message: error.message });
@@ -48,6 +47,23 @@ class BookingController {
       res.status(200).json({ status: 'success', data: booking });
     } catch (error) {
       res.status(404).json({ status: 'error', message: error.message });
+    }
+  }
+
+  async cancelBooking(req, res) {
+    try {
+      const userId = req.user.id;
+      const { bookingId } = req.params;
+      
+      const result = await bookingService.cancelBooking(bookingId, userId);
+      
+      res.status(200).json({
+        status: 'success',
+        message: result.message,
+        cancellationNumber: result.cancellationNumber
+      });
+    } catch (error) {
+      res.status(400).json({ status: 'error', message: error.message });
     }
   }
 }

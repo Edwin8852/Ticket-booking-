@@ -12,13 +12,11 @@ class FlightService {
       availableSeats: { [Op.gt]: 0 }
     };
 
-    // Date Filter: from start of travelDate to end of travelDate
+    // Date Filter: from start of travelDate onwards
     if (travelDate) {
       const startDate = new Date(travelDate);
       startDate.setHours(0, 0, 0, 0);
-      const endDate = new Date(travelDate);
-      endDate.setHours(23, 59, 59, 999);
-      whereClause.departureTime = { [Op.between]: [startDate, endDate] };
+      whereClause.departureTime = { [Op.gte]: startDate };
     }
 
     // Price Filter

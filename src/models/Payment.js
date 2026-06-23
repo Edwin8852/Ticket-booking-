@@ -9,7 +9,11 @@ const Payment = sequelize.define('Payment', {
   },
   bookingId: {
     type: DataTypes.UUID,
-    allowNull: false
+    allowNull: false,
+    references: {
+      model: 'bookings',
+      key: 'id'
+    }
   },
   transactionId: {
     type: DataTypes.STRING,
@@ -24,7 +28,7 @@ const Payment = sequelize.define('Payment', {
     allowNull: true
   },
   paymentStatus: {
-    type: DataTypes.ENUM('Pending', 'Success', 'Failed'),
+    type: DataTypes.ENUM('Pending', 'Success', 'Paid', 'Failed'),
     defaultValue: 'Pending'
   }
 }, {
